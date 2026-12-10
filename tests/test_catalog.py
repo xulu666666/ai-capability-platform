@@ -1,7 +1,5 @@
-from fastapi.testclient import TestClient
-
 from ai_capability_platform.main import app
-
+from fastapi.testclient import TestClient
 
 client = TestClient(app)
 
