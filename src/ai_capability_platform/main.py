@@ -1,12 +1,11 @@
 from pathlib import Path
 
-from fastapi import FastAPI
-from fastapi.responses import FileResponse
-
 from ai_capability_platform.api.catalog import router as catalog_router
 from ai_capability_platform.api.capabilities import router as capabilities_router
 from ai_capability_platform.api.health import router as health_router
 from ai_capability_platform.api.vehicle_ocr import router as vehicle_ocr_router
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
 
 app = FastAPI(title="AI Capability Platform", version="0.3.0")
 app.include_router(health_router)
