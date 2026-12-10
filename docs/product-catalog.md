@@ -1,32 +1,22 @@
 # 能力目录与产品门户
 
-## 门户页面
+## 首批车辆能力
 
-平台提供服务端托管的响应式门户（`GET /`），页面包含三个核心资产页签：
+车牌与 VIN 对外统一使用 yqtx-text，不单独创建专用识别模型。平台目录中的两个能力通过本平台网关转发到 ai-model-serving。
 
-- **AI 能力**：原子能力目录，展示能力说明、输入输出、Serving 接口、状态和标签。
-- **产品解决方案**：将多项能力组合成面向行业/业务流程的交付方案。
-- **数字员工**：面向岗位任务的 AI 工作单元，展示任务边界、工具/能力依赖、人机协同与权限边界。
+- 车牌能力：POST /v1/vehicle/plate/recognize -> Serving POST /v1/ocr/plate
+- VIN 能力：POST /v1/vehicle/vin/recognize -> Serving POST /v1/ocr/vin
 
-页面支持关键词搜索、类型筛选、标签展示和详情弹层。当前目录数据是产品方案种子数据，用于门户展示与接口联调；不是已上线生产能力清单。
+## 模型职责
 
-## 首批车辆领域资产
+- 首读：RapidOCR ONNX，PP-OCRv6 small det+rec，PP-OCRv4 mobile cls。
+- 重读：同一 yqtx-text，use_det=False，加载 config-plate.yaml 对应 PP-OCRv4 mobile rec。
+- yqtx-seal 保持独立印章识别能力，不并入文本 OCR pipeline。
 
-### AI 能力
-- 车牌号智能识别：`vehicle_plate`，Serving 路由 `POST /v1/ocr/plate`。
-- VIN 码智能识别：`vehicle_vin`，Serving 路由 `POST /v1/ocr/vin`。
+## 产品方案与数字员工
 
-### 产品解决方案
-- 车辆入场智能核验：车牌 + VIN + 证件 OCR，交叉核验并将异常分流人工。
-- 二手车检测与估值辅助：车辆身份采集与检测/估值业务数据入口。
+车辆入场智能核验、二手车检测与估值辅助是产品方案种子；车辆信息核验、车辆资料预审是数字员工场景种子。它们尚未接入流程编排或任务执行引擎。
 
-### 数字员工
-- 车辆信息核验数字员工：接收车辆照片和任务，调用车牌/VIN 能力，汇总结果并转交异常。
-- 车辆资料预审数字员工：检查资料完整性与一致性，生成复核清单；不代替最终审批。
+## 网关配置
 
-## API
-
-- `GET /v1/catalog`：列出全部目录资产。
-- `GET /v1/catalog?kind=capability`：按资产类型筛选。支持 `capability`、`solution`、`agent`。
-
-下一阶段：目录从静态种子数据迁移到持久化 registry；方案和数字员工增加版本、依赖图、执行状态、授权范围、审计记录和发布流程。
+通过 SERVING_BASE_URL 配置推理服务地址，默认 http://localhost:8001。网关转发原始 JSON 请求与推理响应，不在开放平台重复实现 OCR 算法。
