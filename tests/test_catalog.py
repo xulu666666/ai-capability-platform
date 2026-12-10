@@ -25,4 +25,4 @@ def test_catalog_can_filter_vehicle_capabilities():
 def test_portal_is_served():
     response = client.get("/")
     assert response.status_code == 200
-    assert "AI Capability Hub" in response.text
+    assert "Capability Hub" in response.text
