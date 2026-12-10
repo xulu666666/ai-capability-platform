@@ -6,7 +6,7 @@ CATALOG = [
     {
         "id": "cap-vehicle-plate-ocr", "kind": "capability", "name": "车牌号智能识别",
         "eyebrow": "视觉识别 · OCR", "description": "统一 yqtx-text 双阶段识别：首读检测识别，文本行矫正后 rec-only 定向重读。",
-        "tags": ["车牌识别", "OCR", "车辆", "yqtx-text"], "status": "推理链路已接入",
+        "tags": ["车牌识别", "OCR", "车辆", "yqtx-text"], "status": "接口已接入 · 待配置原始权重",
         "endpoint": "/v1/vehicle/plate/recognize", "serving_endpoint": "/v1/ocr/plate",
         "serving_scene": "vehicle_plate", "model": "yqtx-text",
         "features": ["PP-OCRv6 small 首读", "文本行透视矫正", "PP-OCRv4 mobile rec-only 重读", "车牌规则校验"],
@@ -15,7 +15,7 @@ CATALOG = [
     {
         "id": "cap-vehicle-vin-ocr", "kind": "capability", "name": "VIN 码智能识别",
         "eyebrow": "视觉识别 · OCR", "description": "统一 yqtx-text 双阶段识别，支持 VIN 文本行首读、定向重读及 17 位/校验位校验。",
-        "tags": ["VIN识别", "OCR", "车辆", "yqtx-text"], "status": "推理链路已接入",
+        "tags": ["VIN识别", "OCR", "车辆", "yqtx-text"], "status": "接口已接入 · 待配置原始权重",
         "endpoint": "/v1/vehicle/vin/recognize", "serving_endpoint": "/v1/ocr/vin",
         "serving_scene": "vehicle_vin", "model": "yqtx-text",
         "features": ["PP-OCRv6 small 首读", "文本行透视矫正", "PP-OCRv4 mobile rec-only 重读", "17 位与校验位校验"],
