@@ -2,31 +2,34 @@
 
 AI 能力开放平台。面向内部团队、外部业务方和行业解决方案，统一管理可复用 AI 能力，并提供目录发现、API 开放、方案编排、租户治理和运营分析。
 
-## 平台定位
+## 产品门户
 
-平台不是单纯的 API 网关，而是 AI 能力从沉淀、治理、封装、发布、复用到反馈迭代的闭环入口。
+启动服务后访问 `http://localhost:8000/`，进入响应式 AI 能力门户，包含三个资产页签：
 
-## 首期建设范围
+- **AI 能力**：查看车牌号识别、VIN 识别等原子能力及其 Serving 接口。
+- **产品解决方案**：查看车辆入场核验、二手车检测与估值辅助等行业方案。
+- **数字员工**：查看车辆信息核验、车辆资料预审等人机协同工作单元。
 
-- 能力资产注册与目录检索
-- 能力元数据、输入输出 Schema、版本和生命周期
-- 服务端连接推理中心，调用已发布模型服务
-- 对外统一 API、API Key/租户鉴权（逐步实现）
-- 调用日志、用量统计和效果反馈接口预留
+门户支持关键词搜索、类型筛选、标签浏览和资产详情弹层。首批目录为产品设计种子数据，展示状态为规划/设计阶段，不代表模型已上线。
 
-## 三仓库协作
+## 首批车辆领域资产
 
-- [ai-model-training](https://github.com/xulu666666/ocr-cpu-lab)：数据、训练、评测和模型制品。
-- [ai-model-serving](https://github.com/xulu666666/ai-model-serving)：模型加载、推理运行时和在线推理服务。
-- 本仓库：能力目录、业务 API、租户/权限、编排和运营治理。
+- 车牌号智能识别 → Serving `POST /v1/ocr/plate`
+- VIN 码智能识别 → Serving `POST /v1/ocr/vin`
+- 车辆入场智能核验解决方案
+- 二手车检测与估值辅助解决方案
+- 车辆信息核验数字员工
+- 车辆资料预审数字员工
 
-## 技术选型（首期）
+详细设计见 [能力目录与产品门户](docs/product-catalog.md)。
 
-- Python 3.11+
-- FastAPI + Pydantic
-- SQLAlchemy（持久化阶段引入）
-- PostgreSQL（生产数据库目标）
-- pytest
+## API
+
+- `GET /`：产品门户页面
+- `GET /health`
+- `GET /v1/catalog`：获取全部资产
+- `GET /v1/catalog?kind=capability|solution|agent`：按类型筛选
+- `POST /v1/capabilities`、`GET /v1/capabilities`、`GET /v1/capabilities/{capability_id}`：能力注册与查询
 
 ## 本地启动
 
@@ -36,6 +39,12 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 uvicorn ai_capability_platform.main:app --reload
 ```
+
+## 三仓库协作
+
+- [ai-model-training](https://github.com/xulu666666/ai-model-training)：数据、训练、评测和模型制品。
+- [ai-model-serving](https://github.com/xulu666666/ai-model-serving)：模型加载、推理运行时和在线推理服务。
+- 本仓库：能力目录、门户、业务 API、租户/权限、编排和运营治理。
 
 ## 安全要求
 
