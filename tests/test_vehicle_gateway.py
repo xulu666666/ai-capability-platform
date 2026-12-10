@@ -7,7 +7,7 @@ client = TestClient(app)
 
 
 def test_vehicle_gateway_routes_are_registered():
-    paths = {route.path for route in app.routes}
+    paths = set(app.openapi()["paths"])
     assert "/v1/vehicle/plate/recognize" in paths
     assert "/v1/vehicle/vin/recognize" in paths
 
