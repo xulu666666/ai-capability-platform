@@ -1,0 +1,11 @@
+server:
+  host: 0.0.0.0
+  port: 8100
+
+serving:
+  base_url: http://localhost:8000
+  timeout_seconds: 30
+
+security:
+  api_key_header: X-API-Key
+  # Production secrets must be injected through a secret manager/environment.
